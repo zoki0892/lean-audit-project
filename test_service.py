@@ -17,3 +17,9 @@ class TestDataService(unittest.TestCase):
         self.mock_db.fetch.return_value = None
         result = self.service.get_user(2)
         self.assertIsNone(result)
+
+    def test_log_increments_log_count(self):
+        self.service.log("hello")
+        self.service.log("world")
+        self.assertEqual(self.service.log_count, 2)
+
